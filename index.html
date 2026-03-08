@@ -41,8 +41,8 @@
       <main
         class="min-h-screen bg-slate-50 flex items-center justify-center p-4 font-ok"
       >
-        <div
-          class="bg-white p-10 rounded-2xl shadow-sm border border-gray-100 w-full max-w-md hidden"
+        <div id="login-form"
+          class=" bg-white p-10 rounded-2xl shadow-sm border border-gray-100 w-full max-w-md"
         >
           <div class="flex justify-center mb-6">
             <img
@@ -66,7 +66,7 @@
               <label class="block text-sm font-semibold text-gray-700 mb-2"
                 >Username</label
               >
-              <input
+              <input id="admin-input"
                 type="text"
                 placeholder="Enter Username"
                 class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50/50 outline-none transition-all placeholder:text-gray-300 text-sm"
@@ -80,7 +80,7 @@
               <label class="block text-sm font-semibold text-gray-700 mb-2"
                 >Password</label
               >
-              <input
+              <input id="admin-password"
                 type="password"
                 placeholder="Enter Password"
                 class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50/50 outline-none transition-all placeholder:text-gray-300 text-sm"
@@ -127,8 +127,291 @@
             </div>
           </div>
         </div>
+        <div id="dashboard" class="min-h-screen bg-[#f8fafc] font-ok hidden">
+          <nav
+            class="bg-white border-b border-gray-100 py-4 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4"
+          >
+            <div class="flex items-center gap-2">
+              <img src="./assets/github-logo.png" alt="Logo" class="w-8 h-8" />
+              <span class="text-xl font-bold text-gray-800 tracking-tight"
+                >GitHub Issues Tracker</span
+              >
+            </div>
+
+            <div class="flex items-center gap-4 w-full md:w-auto">
+              <div class="relative flex-grow md:w-80">
+                <span
+                  class="absolute inset-y-0 left-3 flex items-center text-gray-400"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-4 w-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                    />
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  placeholder="Search issues..."
+                  class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-100"
+                />
+              </div>
+              <button
+                class="bg-[#581cff] hover:bg-[#4a15e6] text-white px-5 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all"
+              >
+                <span>+</span> New Issue
+              </button>
+            </div>
+          </nav>
+
+          <div class="max-w-7xl mx-auto p-6 md:p-10">
+            <div
+              class="bg-white p-2 rounded-xl border border-gray-100 inline-flex gap-2 mb-8 shadow-sm"
+            >
+              <button
+                class="bg-[#581cff] text-white px-8 py-2 rounded-lg text-sm font-bold"
+              >
+                All
+              </button>
+              <button
+                class="text-gray-500 hover:bg-gray-50 px-8 py-2 rounded-lg text-sm font-bold transition-all"
+              >
+                Open
+              </button>
+              <button
+                class="text-gray-500 hover:bg-gray-50 px-8 py-2 rounded-lg text-sm font-bold transition-all"
+              >
+                Closed
+              </button>
+            </div>
+
+            <div
+              class="bg-white p-6 rounded-t-2xl border-x border-t border-gray-100 flex items-center justify-between"
+            >
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 bg-indigo-50 rounded-full flex items-center justify-center text-[#581cff]"
+                >
+                  <img src="./assets/Aperture.png" alt="icon" class="w-6 h-6" />
+                </div>
+                <div>
+                  <h2 class="text-xl font-bold text-gray-800">50 Issues</h2>
+                  <p class="text-sm text-gray-400">
+                    Track and manage your project issues
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2">
+                  <div class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+                  <span class="text-sm font-bold text-gray-700">Open</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="w-2.5 h-2.5 rounded-full bg-purple-500"></div>
+                  <span class="text-sm font-bold text-gray-700">Closed</span>
+                </div>
+              </div>
+            </div>
+            <div
+              class="bg-white p-6 rounded-b-2xl border border-gray-100 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+            >
+              <div
+                class="border border-gray-100 rounded-2xl p-5 hover:shadow-md transition-shadow relative overflow-hidden group"
+              >
+                <div
+                  class="absolute top-0 left-0 w-full h-1 bg-emerald-400"
+                ></div>
+                <div class="flex justify-between items-start mb-4">
+                  <div class="p-2 bg-emerald-50 rounded-lg">
+                    <img
+                      src="./assets/Open-Status.png"
+                      alt="status"
+                      class="w-4 h-4"
+                    />
+                  </div>
+                  <span
+                    class="text-[10px] font-bold px-2 py-1 bg-red-50 text-red-400 rounded uppercase"
+                    >High</span
+                  >
+                </div>
+                <h3
+                  class="font-bold text-gray-800 leading-tight mb-2 group-hover:text-[#581cff] transition-colors"
+                >
+                  Fix Navigation Menu On Mobile Devices
+                </h3>
+                <p class="text-xs text-gray-400 line-clamp-2 mb-4">
+                  The navigation menu doesn't collapse properly on mobile
+                  devices...
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span
+                    class="text-[9px] font-bold px-2 py-1 bg-red-50 text-red-400 rounded-md border border-red-100 italic"
+                    ><i class="fa-solid fa-bug"></i> BUG</span
+                  >
+                  <span
+                    class="text-[9px] font-bold px-2 py-1 bg-orange-50 text-orange-400 rounded-md border border-orange-100"
+                    ><i class="fa-solid fa-life-ring"></i> HELP WANTED</span
+                  >
+                </div>
+                <div class="pt-4 border-t border-gray-50 flex flex-col gap-1">
+                  <span class="text-[10px] text-gray-400">#1 by john_doe</span>
+                  <span class="text-[10px] text-gray-400 font-medium"
+                    >1/15/2026</span
+                  >
+                </div>
+              </div>
+
+              <div
+                class="border border-gray-100 rounded-2xl p-5 hover:shadow-md transition-shadow relative overflow-hidden group"
+              >
+                <div
+                  class="absolute top-0 left-0 w-full h-1 bg-emerald-400"
+                ></div>
+                <div class="flex justify-between items-start mb-4">
+                  <div class="p-2 bg-emerald-50 rounded-lg">
+                    <img
+                      src="./assets/Open-Status.png"
+                      alt="status"
+                      class="w-4 h-4"
+                    />
+                  </div>
+                  <span
+                    class="text-[10px] font-bold px-2 py-1 bg-orange-50 text-orange-400 rounded uppercase"
+                    >Medium</span
+                  >
+                </div>
+                <h3
+                  class="font-bold text-gray-800 leading-tight mb-2 group-hover:text-[#581cff] transition-colors"
+                >
+                  Fix Navigation Menu On Mobile Devices
+                </h3>
+                <p class="text-xs text-gray-400 line-clamp-2 mb-4">
+                  The navigation menu doesn't collapse properly on mobile
+                  devices...
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span
+                    class="text-[9px] font-bold px-2 py-1 bg-red-50 text-red-400 rounded-md border border-red-100 italic"
+                    ><i class="fa-solid fa-bug"></i> BUG</span
+                  >
+                  <span
+                    class="text-[9px] font-bold px-2 py-1 bg-orange-50 text-orange-400 rounded-md border border-orange-100"
+                    ><i class="fa-solid fa-life-ring"></i> HELP WANTED</span
+                  >
+                </div>
+                <div class="pt-4 border-t border-gray-50 flex flex-col gap-1">
+                  <span class="text-[10px] text-gray-400">#1 by john_doe</span>
+                  <span class="text-[10px] text-gray-400 font-medium"
+                    >1/15/2026</span
+                  >
+                </div>
+              </div>
+
+              <div
+                class="border border-gray-100 rounded-2xl p-5 hover:shadow-md transition-shadow relative overflow-hidden group"
+              >
+                <div
+                  class="absolute top-0 left-0 w-full h-1 bg-purple-500"
+                ></div>
+                <div class="flex justify-between items-start mb-4">
+                  <div class="p-2 bg-purple-50 rounded-lg">
+                    <img
+                      src="./assets/Closed- Status .png"
+                      alt="status"
+                      class="w-4 h-4"
+                    />
+                  </div>
+                  <span
+                    class="text-[10px] font-bold px-2 py-1 bg-gray-100 text-gray-400 rounded uppercase"
+                    >Low</span
+                  >
+                </div>
+                <h3
+                  class="font-bold text-gray-800 leading-tight mb-2 group-hover:text-[#581cff] transition-colors"
+                >
+                  Fix Navigation Menu On Mobile Devices
+                </h3>
+                <p class="text-xs text-gray-400 line-clamp-2 mb-4">
+                  The navigation menu doesn't collapse properly on mobile
+                  devices...
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span
+                    class="text-[9px] font-bold px-2 py-1 bg-red-50 text-red-400 rounded-md border border-red-100 italic"
+                    ><i class="fa-solid fa-bug"></i> BUG</span
+                  >
+                  <span
+                    class="text-[9px] font-bold px-2 py-1 bg-orange-50 text-orange-400 rounded-md border border-orange-100"
+                    ><i class="fa-solid fa-life-ring"></i> HELP WANTED</span
+                  >
+                </div>
+                <div class="pt-4 border-t border-gray-50 flex flex-col gap-1">
+                  <span class="text-[10px] text-gray-400">#1 by john_doe</span>
+                  <span class="text-[10px] text-gray-400 font-medium"
+                    >1/15/2026</span
+                  >
+                </div>
+              </div>
+
+              <div
+                class="border border-gray-100 rounded-2xl p-5 hover:shadow-md transition-shadow relative overflow-hidden group"
+              >
+                <div
+                  class="absolute top-0 left-0 w-full h-1 bg-emerald-400"
+                ></div>
+                <div class="flex justify-between items-start mb-4">
+                  <div class="p-2 bg-emerald-50 rounded-lg">
+                    <img
+                      src="./assets/Open-Status.png"
+                      alt="status"
+                      class="w-4 h-4"
+                    />
+                  </div>
+                  <span
+                    class="text-[10px] font-bold px-2 py-1 bg-red-50 text-red-400 rounded uppercase"
+                    >High</span
+                  >
+                </div>
+                <h3
+                  class="font-bold text-gray-800 leading-tight mb-2 group-hover:text-[#581cff] transition-colors"
+                >
+                  Fix Navigation Menu On Mobile Devices
+                </h3>
+                <p class="text-xs text-gray-400 line-clamp-2 mb-4">
+                  The navigation menu doesn't collapse properly on mobile
+                  devices...
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span
+                    class="text-[9px] font-bold px-2 py-1 bg-red-50 text-red-400 rounded-md border border-red-100 italic"
+                    ><i class="fa-solid fa-bug"></i> BUG</span
+                  >
+                  <span
+                    class="text-[9px] font-bold px-2 py-1 bg-orange-50 text-orange-400 rounded-md border border-orange-100"
+                    ><i class="fa-solid fa-life-ring"></i> HELP WANTED</span
+                  >
+                </div>
+                <div class="pt-4 border-t border-gray-50 flex flex-col gap-1">
+                  <span class="text-[10px] text-gray-400">#1 by john_doe</span>
+                  <span class="text-[10px] text-gray-400 font-medium"
+                    >1/15/2026</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </main>
     </main>
     <footer></footer>
+    <script src="./js/script.js"></script>
   </body>
 </html>
