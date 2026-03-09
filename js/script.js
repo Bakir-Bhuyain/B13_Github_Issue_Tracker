@@ -137,4 +137,10 @@ searchInput.addEventListener("input", async (e) => {
   }
 });
 
-
+function updateTabStyles(active) {
+  ["all", "open", "closed"].forEach((t) => {
+    const btn = document.getElementById(`tab-${t}`);
+    btn.classList.toggle("bg-[#581cff]", t === active);
+    btn.classList.toggle("text-white", t === active);
+  });
+}
