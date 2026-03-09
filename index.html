@@ -3,46 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- google font -->
+    <title>GitHub Issue Tracker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,300..800;1,300..800&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Roboto+Slab:wght@100..900&display=swap"
       rel="stylesheet"
     />
-    <!-- font awesome cdn -->
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
-    <!-- tailwind cdn -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- daisy ui setup -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css"
-      rel="stylesheet"
-      type="text/css"
-    />
     <link
       href="https://cdn.jsdelivr.net/npm/daisyui@5"
       rel="stylesheet"
       type="text/css"
     />
-    <!-- css -->
     <link rel="stylesheet" href="Style/styles.css" />
-    <title>Github Issue</title>
   </head>
   <body>
-    <nav></nav>
-    <main>
-      <main
-        class="min-h-screen bg-slate-50 flex items-center justify-center p-4 font-ok"
+    <main class="min-h-screen bg-slate-50 font-ok">
+      <div
+        id="login-card"
+        class="min-h-screen flex items-center justify-center p-4"
       >
-        <div id="login-card"
-          class=" bg-white p-10 rounded-2xl shadow-sm border border-gray-100 w-full max-w-md"
+        <div
+          class="bg-white p-10 rounded-2xl shadow-sm border border-gray-100 w-full max-w-md"
         >
           <div class="flex justify-center mb-6">
             <img
@@ -51,7 +38,6 @@
               class="w-16 h-16 object-contain"
             />
           </div>
-
           <div class="text-center mb-8">
             <h1 class="text-2xl font-bold text-gray-800 tracking-tight">
               GitHub Issues Tracker
@@ -61,38 +47,41 @@
             </p>
           </div>
 
-          <form class="space-y-5">
+          <form id="login-form" class="space-y-5">
             <div>
               <label class="block text-sm font-semibold text-gray-700 mb-2"
                 >Username</label
               >
-              <input id="admin-input"
+              <input
+                id="admin-input"
                 type="text"
                 placeholder="Enter Username"
-                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50/50 outline-none transition-all placeholder:text-gray-300 text-sm"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-500 outline-none transition-all text-sm"
+                required
               />
               <span class="text-[11px] text-indigo-600 mt-2 block font-medium"
                 >Default: admin</span
               >
             </div>
-
             <div>
               <label class="block text-sm font-semibold text-gray-700 mb-2"
                 >Password</label
               >
-              <input id="admin-password"
+              <input
+                id="admin-password"
                 type="password"
                 placeholder="Enter Password"
-                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50/50 outline-none transition-all placeholder:text-gray-300 text-sm"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-500 outline-none transition-all text-sm"
+                required
               />
               <span class="text-[11px] text-indigo-600 mt-2 block font-medium"
                 >Default: admin123</span
               >
             </div>
-
-            <button id="login-button"
+            <button
+              id="login-button"
               type="submit"
-              class="w-full bg-[#581cff] hover:bg-[#4a15e6] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-indigo-100 transition-all active:scale-[0.98] mt-2"
+              class="w-full bg-[#581cff] hover:bg-[#4a15e6] text-white font-bold py-3.5 rounded-xl shadow-lg transition-all active:scale-[0.98]"
             >
               Sign In
             </button>
@@ -103,7 +92,7 @@
               <div class="w-full border-t border-gray-100"></div>
             </div>
             <div class="relative flex justify-center text-xs uppercase">
-              <span class="bg-white px-4 text-gray-400 tracking-[0.2em]"
+              <span class="bg-white px-4 text-gray-400 tracking-widest"
                 >OR</span
               >
             </div>
@@ -117,118 +106,121 @@
             >
               Demo Credentials
             </p>
-            <div class="space-y-1">
-              <p class="text-sm text-gray-700">
-                <span class="font-bold text-gray-900">Username:</span> admin
-              </p>
-              <p class="text-sm text-gray-700">
-                <span class="font-bold text-gray-900">Password:</span> admin123
-              </p>
-            </div>
+            <p class="text-sm text-gray-700 font-bold">
+              Username: admin | Password: admin123
+            </p>
           </div>
         </div>
-        <div id="dashboard-section" class="min-h-screen bg-[#f8fafc] font-ok hidden">
-          <nav
-            class="bg-white border-b border-gray-100 py-4 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4"
+      </div>
+
+      <div id="dashboard-section" class="hidden">
+        <nav
+          class="bg-white border-b border-gray-100 py-4 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4 sticky top-0 z-50"
+        >
+          <div class="flex items-center gap-2">
+            <img src="./assets/github-logo.png" alt="Logo" class="w-8 h-8" />
+            <span class="text-xl font-bold text-gray-800 tracking-tight"
+              >GitHub Issues Tracker</span
+            >
+          </div>
+          <div class="flex items-center gap-4 w-full md:w-auto">
+            <div class="relative flex-grow md:w-80">
+              <span
+                class="absolute inset-y-0 left-3 flex items-center text-gray-400"
+              >
+                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+              </span>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Search issues..."
+                class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-100"
+              />
+            </div>
+            <button
+              class="bg-[#581cff] hover:bg-[#4a15e6] text-white px-5 py-2 rounded-lg text-sm font-bold flex items-center gap-2"
+            >
+              + New Issue
+            </button>
+          </div>
+        </nav>
+
+        <div class="max-w-7xl mx-auto p-6 md:p-10">
+          <div
+            class="bg-white p-2 rounded-xl border border-gray-100 inline-flex gap-2 mb-8 shadow-sm"
           >
-            <div class="flex items-center gap-2">
-              <img src="./assets/github-logo.png" alt="Logo" class="w-8 h-8" />
-              <span class="text-xl font-bold text-gray-800 tracking-tight"
-                >GitHub Issues Tracker</span
-              >
-            </div>
-
-            <div class="flex items-center gap-4 w-full md:w-auto">
-              <div class="relative flex-grow md:w-80">
-                <span
-                  class="absolute inset-y-0 left-3 flex items-center text-gray-400"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                    />
-                  </svg>
-                </span>
-                <input
-                  type="text"
-                  placeholder="Search issues..."
-                  class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-100"
-                />
-              </div>
-              <button
-                class="bg-[#581cff] hover:bg-[#4a15e6] text-white px-5 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all"
-              >
-                <span>+</span> New Issue
-              </button>
-            </div>
-          </nav>
-
-          <div class="max-w-7xl mx-auto p-6 md:p-10">
-            <div
-              class="bg-white p-2 rounded-xl border border-gray-100 inline-flex gap-2 mb-8 shadow-sm"
+            <button
+              id="tab-all"
+              onclick="filterByStatus('all')"
+              class="px-8 py-2 rounded-lg text-sm font-bold transition-all"
             >
-              <button
-                class="bg-[#581cff] text-white px-8 py-2 rounded-lg text-sm font-bold"
-              >
-                All
-              </button>
-              <button
-                class="text-gray-500 hover:bg-gray-50 px-8 py-2 rounded-lg text-sm font-bold transition-all"
-              >
-                Open
-              </button>
-              <button
-                class="text-gray-500 hover:bg-gray-50 px-8 py-2 rounded-lg text-sm font-bold transition-all"
-              >
-                Closed
-              </button>
-            </div>
-
-            <div id=""
-              class="bg-white p-6 rounded-t-2xl border-x border-t border-gray-100 flex items-center justify-between"
+              All
+            </button>
+            <button
+              id="tab-open"
+              onclick="filterByStatus('open')"
+              class="px-8 py-2 rounded-lg text-sm font-bold transition-all"
             >
-              <div class="flex items-center gap-4">
-                <div
-                  class="w-12 h-12 bg-indigo-50 rounded-full flex items-center justify-center text-[#581cff]"
-                >
-                  <img src="./assets/Aperture.png" alt="icon" class="w-6 h-6" />
-                </div>
-                <div>
-                  <h2 class="text-xl font-bold text-gray-800">50 Issues</h2>
-                  <p class="text-sm text-gray-400">
-                    Track and manage your project issues
-                  </p>
-                </div>
+              Open
+            </button>
+            <button
+              id="tab-closed"
+              onclick="filterByStatus('closed')"
+              class="px-8 py-2 rounded-lg text-sm font-bold transition-all"
+            >
+              Closed
+            </button>
+          </div>
+
+          <div
+            class="bg-white p-6 rounded-t-2xl border-x border-t border-gray-100 flex items-center justify-between"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 bg-indigo-50 rounded-full flex items-center justify-center"
+              >
+                <img src="./assets/Aperture.png" alt="icon" class="w-6 h-6" />
               </div>
-              <div class="flex items-center gap-6">
-                <div class="flex items-center gap-2">
-                  <div class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
-                  <span class="text-sm font-bold text-gray-700">Open</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <div class="w-2.5 h-2.5 rounded-full bg-purple-500"></div>
-                  <span class="text-sm font-bold text-gray-700">Closed</span>
-                </div>
+              <div>
+                <h2 id="issue-count" class="text-xl font-bold text-gray-800">
+                  Calculating...
+                </h2>
+                <p class="text-sm text-gray-400">
+                  Track and manage project issues
+                </p>
               </div>
             </div>
-            <div id="dashboard-card-container"
-              class="bg-white p-6 rounded-b-2xl border border-gray-100 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-            >
+            <div class="flex items-center gap-6">
+              <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+                <span class="text-sm font-bold text-gray-700">Open</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full bg-purple-500"></div>
+                <span class="text-sm font-bold text-gray-700">Closed</span>
+              </div>
             </div>
           </div>
+
+          <div
+            id="dashboard-card-container"
+            class="bg-white p-6 rounded-b-2xl border border-gray-100 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 min-h-[400px]"
+          ></div>
         </div>
-      </main>
+      </div>
     </main>
-    <footer></footer>
+
+    <dialog id="my_modal_1" class="modal">
+      <div
+        class="modal-box w-11/12 max-w-2xl bg-white p-8 rounded-2xl shadow-2xl relative"
+      >
+        <div id="modal-content"></div>
+      </div>
+      <form method="dialog" class="modal-backdrop">
+        <button>close</button>
+      </form>
+    </dialog>
+
     <script src="./js/script.js"></script>
   </body>
 </html>
